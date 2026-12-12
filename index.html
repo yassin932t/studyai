@@ -681,6 +681,115 @@ input {
   grid-column: 1 / -1;
 }
 
+/* PREMIUM SUBSCRIPTION */
+
+.premium-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #211b45, #30245c 55%, #171e39);
+  border: 1px solid #8064d8;
+  border-radius: 20px;
+  padding: 28px;
+  margin: 30px 0;
+  box-shadow: 0 12px 35px rgba(0,0,0,.2);
+}
+
+.premium-card::after {
+  content: "✦";
+  position: absolute;
+  right: 30px;
+  top: 10px;
+  font-size: 100px;
+  color: rgba(196,181,253,.08);
+  pointer-events: none;
+}
+
+.premium-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+
+.premium-label {
+  display: inline-block;
+  background: rgba(196,181,253,.15);
+  color: #d8ccff;
+  border: 1px solid rgba(196,181,253,.3);
+  border-radius: 30px;
+  padding: 7px 13px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.premium-card h2 {
+  color: #fff;
+  font-size: 25px;
+  margin: 17px 0 8px;
+}
+
+.premium-price {
+  color: #c4b5fd;
+  font-size: 32px;
+  font-weight: bold;
+  margin: 18px 0;
+}
+
+.premium-price span {
+  color: #aeb8d0;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.premium-benefits {
+  color: #e6e9f5;
+  line-height: 1.9;
+  padding-left: 20px;
+  margin: 15px 0 20px;
+}
+
+.premium-button {
+  background: linear-gradient(90deg, #8b5cf6, #6d4bd1);
+  padding: 14px 22px;
+  min-width: 190px;
+  font-size: 14px;
+}
+
+.premium-button:hover {
+  background: linear-gradient(90deg, #9d75ff, #8060e8);
+}
+
+.premium-button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.premium-note {
+  color: #aeb8d0;
+  font-size: 12px;
+  margin-top: 13px;
+  line-height: 1.6;
+}
+
+#premiumStatus {
+  min-height: 20px;
+  color: #d8ccff;
+  font-size: 13px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.premium-active {
+  border-color: #22c55e;
+  background: linear-gradient(135deg, #142c32, #1d3440 55%, #171e39);
+}
+
+.premium-active .premium-label {
+  color: #bbf7d0;
+  border-color: rgba(34,197,94,.4);
+  background: rgba(34,197,94,.12);
+}
+
 /* RESPONSIVE */
 
 @media(max-width:750px) {
@@ -741,6 +850,14 @@ input {
   .quiz-controls button {
     width: 100%;
   }
+
+  .premium-card {
+    padding: 22px;
+  }
+
+  .premium-card h2 {
+    font-size: 22px;
+  }
 }
 </style>
 </head>
@@ -759,6 +876,7 @@ input {
     <a href="#results">✦ AI Summaries</a>
     <a href="#results">▣ Flashcards</a>
     <a href="#results">◉ Quizzes</a>
+    <a href="#premium">✧ Premium</a>
   </nav>
 </aside>
 
@@ -840,6 +958,56 @@ input {
   </div>
 
 </div>
+
+<!-- PREMIUM SUBSCRIPTION -->
+
+<section id="premium" class="premium-card">
+
+  <div class="premium-content">
+
+    <span class="premium-label" id="premiumLabel">
+      ✧ STUDYAI PREMIUM
+    </span>
+
+    <h2 id="premiumTitle">
+      Unlock your full learning potential.
+    </h2>
+
+    <p class="muted" id="premiumDescription">
+      Get more AI generations and make the most of your study sessions.
+    </p>
+
+    <div class="premium-price">
+      4,99 € <span>/ month</span>
+    </div>
+
+    <ul class="premium-benefits">
+      <li>100 AI generations per month</li>
+      <li>AI summaries for your courses</li>
+      <li>Interactive flashcards</li>
+      <li>Interactive quizzes</li>
+      <li>Save and access your study materials</li>
+    </ul>
+
+    <button
+      id="upgradeButton"
+      class="premium-button"
+      onclick="upgradeToPremium()"
+    >
+      Upgrade to Premium ✦
+    </button>
+
+    <div id="premiumStatus"></div>
+
+    <p class="premium-note">
+      Monthly subscription. Secure payment handled by Stripe.
+      You can manage your subscription through Stripe's customer portal
+      once that feature is configured.
+    </p>
+
+  </div>
+
+</section>
 
 <!-- MY COURSES -->
 
@@ -990,6 +1158,202 @@ function updateQuotaDisplay(plan, remaining) {
 
   }
 
+  updatePremiumButton();
+
+}
+
+// UPDATE PREMIUM BUTTON AND CARD
+
+function updatePremiumButton() {
+
+  const button = document.getElementById("upgradeButton");
+  const card = document.getElementById("premium");
+  const label = document.getElementById("premiumLabel");
+  const title = document.getElementById("premiumTitle");
+  const description = document.getElementById("premiumDescription");
+  const status = document.getElementById("premiumStatus");
+
+  if (!button || !card) return;
+
+  if (currentPlan === "premium") {
+
+    button.textContent = "✓ Premium activated";
+    button.disabled = true;
+
+    card.classList.add("premium-active");
+
+    label.textContent = "✓ YOUR PREMIUM PLAN";
+    title.textContent = "You're getting the most out of StudyAI!";
+    description.textContent =
+      "Your Premium subscription is active. Enjoy your monthly AI generations.";
+
+    if (!status.textContent) {
+      status.textContent =
+        remainingQuota + " generations remaining this month.";
+    }
+
+  } else {
+
+    button.textContent = "Upgrade to Premium ✦";
+    button.disabled = false;
+
+    card.classList.remove("premium-active");
+
+    label.textContent = "✧ STUDYAI PREMIUM";
+    title.textContent = "Unlock your full learning potential.";
+    description.textContent =
+      "Get more AI generations and make the most of your study sessions.";
+
+  }
+
+}
+
+// START STRIPE CHECKOUT
+
+async function upgradeToPremium() {
+
+  const button = document.getElementById("upgradeButton");
+  const status = document.getElementById("premiumStatus");
+
+  if (currentPlan === "premium") {
+
+    status.textContent =
+      "Your Premium subscription is already active.";
+
+    return;
+
+  }
+
+  try {
+
+    const {
+      data: { session },
+      error: sessionError
+    } = await supabaseClient.auth.getSession();
+
+    if (sessionError || !session) {
+
+      status.textContent =
+        "Please log in before subscribing to Premium.";
+
+      document.getElementById("authBox").scrollIntoView({
+        behavior: "smooth"
+      });
+
+      return;
+
+    }
+
+    button.disabled = true;
+    button.textContent = "Redirecting to secure payment...";
+
+    status.textContent =
+      "Preparing your secure Stripe checkout...";
+
+    const response = await fetch(
+      "/api/create-checkout-session",
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${session.access_token}`
+        }
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.url) {
+
+      throw new Error(
+        data.error || "Unable to start the payment process."
+      );
+
+    }
+
+    window.location.assign(data.url);
+
+  } catch (error) {
+
+    console.error("Stripe checkout error:", error);
+
+    status.textContent =
+      error.message || "An error occurred while starting payment.";
+
+    button.disabled = false;
+    button.textContent = "Upgrade to Premium ✦";
+
+  }
+
+}
+
+// HANDLE STRIPE PAYMENT RETURN
+
+async function handlePaymentReturn() {
+
+  const params = new URLSearchParams(window.location.search);
+  const payment = params.get("payment");
+
+  if (!payment) return;
+
+  const status = document.getElementById("premiumStatus");
+
+  if (payment === "cancelled") {
+
+    status.textContent =
+      "Payment cancelled. Your account is still on the Free plan.";
+
+  }
+
+  if (payment === "success") {
+
+    status.textContent =
+      "Payment received. Confirming your Premium subscription...";
+
+    let activated = false;
+
+    for (let attempt = 0; attempt < 10; attempt++) {
+
+      await loadAccount();
+
+      if (currentPlan === "premium") {
+
+        activated = true;
+
+        status.textContent =
+          "✓ Premium successfully activated! Welcome to StudyAI Premium.";
+
+        break;
+
+      }
+
+      await new Promise(resolve => setTimeout(resolve, 1500));
+
+    }
+
+    if (!activated) {
+
+      status.textContent =
+        "Your payment was received. Stripe is still confirming your subscription. Please refresh this page shortly.";
+
+    }
+
+  }
+
+  // REMOVE PAYMENT PARAMETER FROM URL
+
+  params.delete("payment");
+
+  const newQuery = params.toString();
+
+  const newUrl =
+    window.location.pathname +
+    (newQuery ? "?" + newQuery : "") +
+    window.location.hash;
+
+  window.history.replaceState({}, "", newUrl);
+
 }
 
 // LOAD SUBSCRIPTION INFORMATION
@@ -1023,7 +1387,13 @@ async function loadAccount() {
 
   }
 
-  if (!data) return;
+  if (!data) {
+
+    updateQuotaDisplay("free", 2);
+
+    return;
+
+  }
 
   const today = new Date().toLocaleDateString("en-CA");
   const month = today.slice(0, 7) + "-01";
@@ -2580,6 +2950,8 @@ async function signOut() {
 
   updateQuotaDisplay("free", 2);
 
+  document.getElementById("premiumStatus").textContent = "";
+
   await loadCourses();
   await loadStudyMaterials();
 
@@ -2651,9 +3023,22 @@ supabaseClient.auth.onAuthStateChange(async (event, session) => {
 
   }
 
+  if (event === "SIGNED_OUT") {
+
+    document.getElementById("authBox").style.display = "block";
+
+    document.getElementById("logoutButton").style.display =
+      "none";
+
+    updateQuotaDisplay("free", 2);
+
+  }
+
 });
 
-checkSession();
+// INITIALIZE APPLICATION AND PAYMENT RETURN
+
+checkSession().then(() => handlePaymentReturn());
 
 // AI GENERATION
 
@@ -2885,6 +3270,10 @@ async function generate(task) {
   }
 
 }
+
+// INITIAL PREMIUM BUTTON STATE
+
+updatePremiumButton();
 
 </script>
 
