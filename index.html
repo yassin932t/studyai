@@ -112,6 +112,49 @@ input{display:none}
 }
 
 #error{color:#fb7185}
+/* AUTHENTICATION */
+.auth-box {
+  max-width: 430px;
+  margin: 35px auto;
+  padding: 28px;
+  background: #151e33;
+  border: 1px solid #6654a8;
+  border-radius: 18px;
+}
+
+.auth-box h2 {
+  text-align: center;
+  color: #c4b5fd;
+}
+
+.auth-form input {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  background: #0b1020;
+  border: 1px solid #29334c;
+  border-radius: 9px;
+  color: white;
+  outline: none;
+}
+
+.auth-form input:focus {
+  border-color: #a78bfa;
+}
+
+.auth-box button {
+  width: 100%;
+  margin: 8px 0;
+}
+
+.auth-message {
+  text-align: center;
+  color: #c4b5fd;
+  font-size: 13px;
+  min-height: 20px;
+}
+
 @media(max-width:750px){
 .app{display:block}
 aside{width:100%;padding:15px}
@@ -137,6 +180,36 @@ main{padding:20px}
 </aside>
 
 <main>
+
+<main>
+
+<!-- AUTHENTICATION -->
+<div class="auth-box" id="authBox">
+  <h2>Welcome to StudyAI ✦</h2>
+  <p class="muted" style="text-align:center">
+    Connect to your personal study space.
+  </p>
+
+  <div class="auth-form">
+    <input type="email" id="authEmail"
+      placeholder="Your email address"
+      autocomplete="email">
+
+    <input type="password" id="authPassword"
+      placeholder="Your password"
+      autocomplete="current-password">
+
+    <button onclick="signUp()">Create an account</button>
+    <button onclick="signIn()">Log in</button>
+  </div>
+
+  <div class="auth-message" id="authMessage"></div>
+</div>
+
+<div class="top">
+  <div>
+    <h1>Welcome to StudyAI 👋</h1>
+
 <div class="top">
 <div>
 <h1>Welcome to StudyAI 👋</h1>
