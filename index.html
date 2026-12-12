@@ -34,6 +34,82 @@ input{display:none}
 .result{display:none;background:#151e33;border:1px solid #29334c;border-radius:16px;padding:25px;margin-top:25px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 .result h2{color:#c4b5fd}
 #status{margin-top:15px;color:#c4b5fd;min-height:22px}
+    
+/* INTERACTIVE FLASHCARDS */
+.flashcard-container {
+  margin-top: 20px;
+}
+
+.flashcard {
+  min-height: 260px;
+  background: linear-gradient(135deg, #202747, #30245c);
+  border: 1px solid #8064d8;
+  border-radius: 22px;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .25s, border-color .25s;
+}
+
+.flashcard:hover {
+  transform: translateY(-3px);
+  border-color: #c4b5fd;
+}
+
+.flashcard-label {
+  color: #b9a5ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.flashcard-text {
+  font-size: 21px;
+  line-height: 1.6;
+  font-weight: bold;
+  white-space: pre-wrap;
+}
+
+.flashcard-hint {
+  color: #aeb8d0;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+.flashcard-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  gap: 10px;
+}
+
+.flashcard-progress {
+  height: 7px;
+  background: #29334c;
+  border-radius: 20px;
+  margin-top: 18px;
+  overflow: hidden;
+}
+
+.flashcard-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #8b5cf6, #c4b5fd);
+  transition: width .3s;
+}
+
+.flashcard-counter {
+  color: #b9a5ff;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 12px;
+}
+
 #error{color:#fb7185}
 @media(max-width:750px){
 .app{display:block}
