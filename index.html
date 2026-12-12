@@ -513,6 +513,33 @@ const fileInput = document.getElementById("pdf");
 const statusBox = document.getElementById("status");
 const errorBox = document.getElementById("error");
 
+async function saveCourse(title, content) {
+  const {
+    data: { user },
+    error: userError
+  } = await supabaseClient.auth.getUser();
+
+  if (userError || !user) {
+    throw new Error("Please log in to save your course.");
+  }
+
+  const { data, error } = await supabaseClient
+    .from("courses")
+    .insert({
+      user_id: user.id,
+      title: title,
+      content: content
+    })
+    .select()
+    .single();
+
+  if (error) {
+    throw new Error("Course saving failed: " + error.message);
+  }
+
+  return data;
+}
+
 // PDF READING
 
 fileInput.addEventListener("change", async () => {
@@ -569,17 +596,27 @@ fileInput.addEventListener("change", async () => {
       extracted += pageText + "\n";
     }
 
-    courseText = extracted.trim();
+  
+courseText = extracted.trim();
 
-    if (!courseText) {
-      throw new Error(
-        "No readable text found. This may be a scanned PDF."
-      );
-    }
+if (!courseText) {
+  throw new Error(
+    "No readable text found. This may be a scanned PDF."
+  );
+}
 
-    if (courseText.length < 50) {
-      throw new Error("Not enough readable text was found.");
-    }
+if (courseText.length < 50) {
+  throw new Error("Not enough readable text was found.");
+}
+
+// SAVE COURSE AUTOMATICALLY
+
+statusBox.textContent = "Saving your course...";
+
+await saveCourse(file.name, courseText);
+
+statusBox.textContent = "✓ Course saved successfully!";
+
 
     document.getElementById("documents").textContent = "1";
 
