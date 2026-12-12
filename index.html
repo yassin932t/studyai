@@ -97,7 +97,7 @@ h2 {
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 16px;
   margin: 25px 0;
 }
@@ -107,6 +107,7 @@ h2 {
   border: 1px solid #29334c;
   border-radius: 15px;
   padding: 20px;
+  min-width: 0;
 }
 
 .number {
@@ -269,6 +270,221 @@ input {
   font-size: 13px;
   text-align: center;
   margin-top: 12px;
+}
+
+/* INTERACTIVE QUIZZES */
+
+.quiz-container {
+  margin-top: 20px;
+}
+
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.quiz-badge {
+  background: #29254d;
+  color: #c4b5fd;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.quiz-score {
+  color: #c4b5fd;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.quiz-progress {
+  height: 8px;
+  background: #29334c;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.quiz-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #8b5cf6, #c4b5fd);
+  transition: width .3s;
+}
+
+.quiz-question-card {
+  background: linear-gradient(145deg, #202747, #242044);
+  border: 1px solid #6654a8;
+  border-radius: 20px;
+  padding: 27px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.18);
+}
+
+.quiz-question-label {
+  color: #b9a5ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.quiz-question {
+  color: #fff;
+  font-size: 21px;
+  line-height: 1.5;
+  font-weight: bold;
+  margin-bottom: 25px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quiz-option {
+  width: 100%;
+  margin: 0;
+  padding: 15px 17px;
+  text-align: left;
+  background: #151e33;
+  border: 1px solid #394461;
+  border-radius: 12px;
+  color: #e6e9f5;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: .2s;
+}
+
+.quiz-option:hover:not(:disabled) {
+  background: #29254d;
+  border-color: #a78bfa;
+  transform: translateX(3px);
+}
+
+.quiz-option.selected {
+  background: #33265f;
+  border: 2px solid #a78bfa;
+}
+
+.quiz-option.correct {
+  background: rgba(22,163,74,.15);
+  border: 2px solid #22c55e;
+  color: #bbf7d0;
+}
+
+.quiz-option.incorrect {
+  background: rgba(225,29,72,.13);
+  border: 2px solid #fb7185;
+  color: #fecdd3;
+}
+
+.quiz-option:disabled {
+  opacity: 1;
+  cursor: default;
+  transform: none;
+}
+
+.quiz-option-letter {
+  min-width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #29254d;
+  color: #c4b5fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.quiz-feedback {
+  display: none;
+  padding: 16px;
+  border-radius: 12px;
+  margin-top: 18px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.quiz-feedback.correct {
+  display: block;
+  background: rgba(22,163,74,.12);
+  border: 1px solid #22c55e;
+  color: #bbf7d0;
+}
+
+.quiz-feedback.incorrect {
+  display: block;
+  background: rgba(225,29,72,.12);
+  border: 1px solid #fb7185;
+  color: #fecdd3;
+}
+
+.quiz-feedback strong {
+  display: block;
+  margin-bottom: 7px;
+}
+
+.quiz-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.quiz-submit {
+  background: #8b5cf6;
+  min-width: 150px;
+}
+
+.quiz-next {
+  background: #4f46e5;
+  min-width: 150px;
+}
+
+.quiz-finish {
+  text-align: center;
+  padding: 35px 20px;
+  background: linear-gradient(145deg, #202747, #30245c);
+  border: 1px solid #8064d8;
+  border-radius: 20px;
+}
+
+.quiz-finish-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.quiz-finish h3 {
+  color: #c4b5fd;
+  font-size: 25px;
+}
+
+.quiz-final-score {
+  font-size: 42px;
+  font-weight: bold;
+  color: #a78bfa;
+  margin: 20px 0;
+}
+
+.quiz-finish p {
+  color: #aeb8d0;
+}
+
+.quiz-restart {
+  margin-top: 15px;
 }
 
 /* AUTHENTICATION */
@@ -465,6 +681,8 @@ input {
   grid-column: 1 / -1;
 }
 
+/* RESPONSIVE */
+
 @media(max-width:750px) {
   .app {
     display: block;
@@ -506,6 +724,22 @@ input {
 
   .flashcard-text {
     font-size: 18px;
+  }
+
+  .quiz-question-card {
+    padding: 18px;
+  }
+
+  .quiz-question {
+    font-size: 18px;
+  }
+
+  .quiz-controls {
+    flex-direction: column;
+  }
+
+  .quiz-controls button {
+    width: 100%;
   }
 }
 </style>
@@ -590,13 +824,19 @@ input {
   <div class="card">
     <div class="muted">AI generations</div>
     <div class="number" id="generations">0</div>
-    <div class="muted">Study tools used</div>
+    <div class="muted">Study tools used this session</div>
   </div>
 
   <div class="card">
     <div class="muted">Study tools</div>
     <div class="number">3</div>
     <div class="muted">Available AI tools</div>
+  </div>
+
+  <div class="card">
+    <div class="muted">Your subscription</div>
+    <div class="number" id="planName">FREE</div>
+    <div class="muted" id="quotaDisplay">2 generations per day</div>
   </div>
 
 </div>
@@ -721,10 +961,94 @@ pdfjsLib.GlobalWorkerOptions.workerSrc =
 
 let courseText = "";
 let generationCount = 0;
+let currentPlan = "free";
+let remainingQuota = 2;
 
 const fileInput = document.getElementById("pdf");
 const statusBox = document.getElementById("status");
 const errorBox = document.getElementById("error");
+
+// UPDATE SUBSCRIPTION DISPLAY
+
+function updateQuotaDisplay(plan, remaining) {
+
+  currentPlan = plan || "free";
+  remainingQuota = Number(remaining ?? 0);
+
+  document.getElementById("planName").textContent =
+    currentPlan.toUpperCase();
+
+  if (currentPlan === "premium") {
+
+    document.getElementById("quotaDisplay").textContent =
+      remainingQuota + " / 100 generations remaining this month";
+
+  } else {
+
+    document.getElementById("quotaDisplay").textContent =
+      remainingQuota + " / 2 generations remaining today";
+
+  }
+
+}
+
+// LOAD SUBSCRIPTION INFORMATION
+
+async function loadAccount() {
+
+  const {
+    data: { user },
+    error: userError
+  } = await supabaseClient.auth.getUser();
+
+  if (userError || !user) {
+
+    updateQuotaDisplay("free", 2);
+
+    return;
+
+  }
+
+  const { data, error } = await supabaseClient
+    .from("studyai_accounts")
+    .select("plan, daily_count, daily_date, monthly_count, monthly_period")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error) {
+
+    console.error("Account loading error:", error);
+
+    return;
+
+  }
+
+  if (!data) return;
+
+  const today = new Date().toLocaleDateString("en-CA");
+  const month = today.slice(0, 7) + "-01";
+
+  if (data.plan === "premium") {
+
+    const used =
+      data.monthly_period === month
+        ? data.monthly_count
+        : 0;
+
+    updateQuotaDisplay("premium", Math.max(0, 100 - used));
+
+  } else {
+
+    const used =
+      data.daily_date === today
+        ? data.daily_count
+        : 0;
+
+    updateQuotaDisplay("free", Math.max(0, 2 - used));
+
+  }
+
+}
 
 // SAVE COURSE
 
@@ -1125,6 +1449,8 @@ async function openStudyMaterial(materialId) {
     document.getElementById("resultTitle").textContent =
       titles[data.material_type] || data.title;
 
+    const content = document.getElementById("resultContent");
+
     if (data.material_type === "flashcards") {
 
       flashcards = parseFlashcards(data.content);
@@ -1143,10 +1469,31 @@ async function openStudyMaterial(materialId) {
 
       displayFlashcard();
 
+    } else if (data.material_type === "quiz") {
+
+      quizQuestions = parseQuiz(data.content);
+
+      currentQuizQuestion = 0;
+      quizScore = 0;
+      quizSelectedAnswer = null;
+      quizAnswered = false;
+
+      if (quizQuestions.length === 0) {
+
+        content.textContent = data.content;
+
+        statusBox.textContent =
+          "This saved quiz uses an unsupported format. Displaying the original text.";
+
+      } else {
+
+        displayQuiz();
+
+      }
+
     } else {
 
-      document.getElementById("resultContent").textContent =
-        data.content;
+      content.textContent = data.content;
 
     }
 
@@ -1157,8 +1504,12 @@ async function openStudyMaterial(materialId) {
       behavior: "smooth"
     });
 
-    statusBox.textContent =
-      "✓ Study material loaded successfully!";
+    if (data.material_type !== "quiz" || quizQuestions.length > 0) {
+
+      statusBox.textContent =
+        "✓ Study material loaded successfully!";
+
+    }
 
   } catch (error) {
 
@@ -1401,15 +1752,15 @@ function displayFlashcard() {
 
     <div class="flashcard-container">
 
-      <div class="flashcard" onclick="flipFlashcard()">
+      <div class="flashcard" id="flashcardSurface" role="button" tabindex="0">
 
-        <div class="flashcard-label">
+        <div class="flashcard-label" id="flashcardLabel">
           ${showingAnswer ? "RÉPONSE" : "QUESTION"}
         </div>
 
-        <div class="flashcard-text"></div>
+        <div class="flashcard-text" id="flashcardText"></div>
 
-        <div class="flashcard-hint">
+        <div class="flashcard-hint" id="flashcardHint">
           Clique sur la carte pour
           ${showingAnswer ? "revoir la question" : "voir la réponse"}
         </div>
@@ -1418,17 +1769,13 @@ function displayFlashcard() {
 
       <div class="flashcard-controls">
 
-        <button
-          onclick="previousFlashcard()"
-          ${currentFlashcard === 0 ? "disabled" : ""}
-        >
+        <button id="previousFlashcardButton"
+          ${currentFlashcard === 0 ? "disabled" : ""}>
           ← Précédent
         </button>
 
-        <button
-          onclick="nextFlashcard()"
-          ${currentFlashcard === flashcards.length - 1 ? "disabled" : ""}
-        >
+        <button id="nextFlashcardButton"
+          ${currentFlashcard === flashcards.length - 1 ? "disabled" : ""}>
           Suivant →
         </button>
 
@@ -1451,8 +1798,30 @@ function displayFlashcard() {
 
   `;
 
-  content.querySelector(".flashcard-text").textContent =
+  document.getElementById("flashcardText").textContent =
     showingAnswer ? card.answer : card.question;
+
+  document.getElementById("flashcardSurface")
+    .addEventListener("click", flipFlashcard);
+
+  document.getElementById("flashcardSurface")
+    .addEventListener("keydown", event => {
+
+      if (event.key === "Enter" || event.key === " ") {
+
+        event.preventDefault();
+
+        flipFlashcard();
+
+      }
+
+    });
+
+  document.getElementById("previousFlashcardButton")
+    .addEventListener("click", previousFlashcard);
+
+  document.getElementById("nextFlashcardButton")
+    .addEventListener("click", nextFlashcard);
 
 }
 
@@ -1495,6 +1864,555 @@ function previousFlashcard() {
     displayFlashcard();
 
   }
+
+}
+
+// QUIZ VARIABLES
+
+let quizQuestions = [];
+let currentQuizQuestion = 0;
+let quizScore = 0;
+let quizSelectedAnswer = null;
+let quizAnswered = false;
+
+// QUIZ PARSER
+
+function parseQuiz(rawText) {
+
+  const text = rawText
+    .replace(/\r/g, "")
+    .replace(/\*\*/g, "")
+    .replace(/^```[a-z]*\s*/i, "")
+    .replace(/```$/i, "")
+    .trim();
+
+  const lines = text.split("\n");
+
+  const questions = [];
+
+  let current = null;
+  let readingExplanation = false;
+
+  function cleanLine(line) {
+
+    return line
+      .replace(/^\s*[-*]\s*/, "")
+      .trim();
+
+  }
+
+  function saveCurrent() {
+
+    if (
+      current &&
+      current.question &&
+      current.options.length >= 2
+    ) {
+
+      current.options = current.options.slice(0, 4);
+
+      if (
+        current.answer &&
+        current.options.some(option => option.key === current.answer)
+      ) {
+
+        questions.push(current);
+
+      }
+
+    }
+
+  }
+
+  lines.forEach(originalLine => {
+
+    const line = cleanLine(originalLine);
+
+    if (!line) return;
+
+    // NEW QUESTION
+
+    const questionMatch = line.match(
+      /^(?:Question\s*)?(\d+)[.)\-:]\s*(.+)$/i
+    );
+
+    if (questionMatch) {
+
+      saveCurrent();
+
+      current = {
+        question: questionMatch[2].trim(),
+        options: [],
+        answer: null,
+        explanation: ""
+      };
+
+      readingExplanation = false;
+
+      return;
+
+    }
+
+    // QUESTION LABEL WITHOUT NUMBER
+
+    const namedQuestion = line.match(
+      /^Question\s*[:：]\s*(.+)$/i
+    );
+
+    if (namedQuestion) {
+
+      saveCurrent();
+
+      current = {
+        question: namedQuestion[1].trim(),
+        options: [],
+        answer: null,
+        explanation: ""
+      };
+
+      readingExplanation = false;
+
+      return;
+
+    }
+
+    if (!current) return;
+
+    // ANSWER OPTIONS A, B, C, D
+
+    const optionMatch = line.match(
+      /^([A-D])[\s.)\-:]+(.+)$/i
+    );
+
+    if (optionMatch) {
+
+      current.options.push({
+        key: optionMatch[1].toUpperCase(),
+        text: optionMatch[2].trim()
+      });
+
+      readingExplanation = false;
+
+      return;
+
+    }
+
+    // CORRECT ANSWER
+
+    const answerMatch = line.match(
+      /^(?:Correct answer|Correct|Answer|Bonne réponse|Réponse correcte|Réponse)\s*[:：\-]\s*(.+)$/i
+    );
+
+    if (answerMatch) {
+
+      const answerText = answerMatch[1].trim();
+
+      const letterMatch = answerText.match(/\b([A-D])\b/i);
+
+      if (letterMatch) {
+
+        current.answer = letterMatch[1].toUpperCase();
+
+      } else {
+
+        const matchingOption = current.options.find(option =>
+          option.text.toLowerCase() === answerText.toLowerCase()
+        );
+
+        if (matchingOption) {
+          current.answer = matchingOption.key;
+        }
+
+      }
+
+      readingExplanation = false;
+
+      return;
+
+    }
+
+    // EXPLANATION
+
+    const explanationMatch = line.match(
+      /^(?:Explanation|Why|Explication|Justification)\s*[:：\-]\s*(.*)$/i
+    );
+
+    if (explanationMatch) {
+
+      current.explanation = explanationMatch[1].trim();
+
+      readingExplanation = true;
+
+      return;
+
+    }
+
+    // ADDITIONAL EXPLANATION LINES
+
+    if (readingExplanation) {
+
+      current.explanation +=
+        (current.explanation ? "\n" : "") + line;
+
+    }
+
+  });
+
+  saveCurrent();
+
+  return questions;
+
+}
+
+// DISPLAY QUIZ
+
+function displayQuiz() {
+
+  const content = document.getElementById("resultContent");
+
+  const question = quizQuestions[currentQuizQuestion];
+
+  if (!question) return;
+
+  const percentage =
+    ((currentQuizQuestion + 1) / quizQuestions.length) * 100;
+
+  content.innerHTML = `
+
+    <div class="quiz-container">
+
+      <div class="quiz-top">
+
+        <span class="quiz-badge">
+          QUESTION ${currentQuizQuestion + 1} / ${quizQuestions.length}
+        </span>
+
+        <span class="quiz-score">
+          Score : ${quizScore} / ${quizQuestions.length}
+        </span>
+
+      </div>
+
+      <div class="quiz-progress">
+
+        <div
+          class="quiz-progress-bar"
+          style="width:${percentage}%"
+        ></div>
+
+      </div>
+
+      <div class="quiz-question-card">
+
+        <div class="quiz-question-label">
+          TEST YOUR KNOWLEDGE
+        </div>
+
+        <div class="quiz-question" id="quizQuestionText"></div>
+
+        <div class="quiz-options" id="quizOptions"></div>
+
+        <div class="quiz-feedback" id="quizFeedback"></div>
+
+      </div>
+
+      <div class="quiz-controls">
+
+        <button id="quizSubmitButton" class="quiz-submit">
+          Valider ma réponse
+        </button>
+
+        <button id="quizNextButton" class="quiz-next" style="display:none">
+          ${currentQuizQuestion === quizQuestions.length - 1
+            ? "Voir mon résultat"
+            : "Question suivante →"}
+        </button>
+
+      </div>
+
+    </div>
+
+  `;
+
+  document.getElementById("quizQuestionText").textContent =
+    question.question;
+
+  const optionsContainer =
+    document.getElementById("quizOptions");
+
+  question.options.forEach(option => {
+
+    const button = document.createElement("button");
+
+    button.className = "quiz-option";
+
+    button.type = "button";
+
+    const letter = document.createElement("span");
+
+    letter.className = "quiz-option-letter";
+
+    letter.textContent = option.key;
+
+    const text = document.createElement("span");
+
+    text.textContent = option.text;
+
+    button.appendChild(letter);
+    button.appendChild(text);
+
+    button.addEventListener("click", () => {
+      selectQuizAnswer(option.key);
+    });
+
+    optionsContainer.appendChild(button);
+
+  });
+
+  document.getElementById("quizSubmitButton")
+    .addEventListener("click", checkQuizAnswer);
+
+  document.getElementById("quizNextButton")
+    .addEventListener("click", nextQuizQuestion);
+
+  updateQuizOptions();
+
+}
+
+// SELECT QUIZ ANSWER
+
+function selectQuizAnswer(answer) {
+
+  if (quizAnswered) return;
+
+  quizSelectedAnswer = answer;
+
+  updateQuizOptions();
+
+}
+
+// UPDATE QUIZ OPTIONS
+
+function updateQuizOptions() {
+
+  const buttons = document.querySelectorAll(".quiz-option");
+
+  buttons.forEach(button => {
+
+    const letter =
+      button.querySelector(".quiz-option-letter").textContent;
+
+    button.classList.toggle(
+      "selected",
+      letter === quizSelectedAnswer
+    );
+
+  });
+
+}
+
+// CHECK QUIZ ANSWER
+
+function checkQuizAnswer() {
+
+  if (quizAnswered) return;
+
+  if (!quizSelectedAnswer) {
+
+    statusBox.textContent =
+      "Please select an answer first.";
+
+    return;
+
+  }
+
+  const question = quizQuestions[currentQuizQuestion];
+
+  const isCorrect =
+    quizSelectedAnswer === question.answer;
+
+  quizAnswered = true;
+
+  if (isCorrect) {
+
+    quizScore++;
+
+  }
+
+  const buttons = document.querySelectorAll(".quiz-option");
+
+  buttons.forEach(button => {
+
+    const letter =
+      button.querySelector(".quiz-option-letter").textContent;
+
+    button.disabled = true;
+
+    if (letter === question.answer) {
+
+      button.classList.add("correct");
+
+    } else if (letter === quizSelectedAnswer && !isCorrect) {
+
+      button.classList.add("incorrect");
+
+    }
+
+  });
+
+  const feedback = document.getElementById("quizFeedback");
+
+  feedback.className =
+    "quiz-feedback " + (isCorrect ? "correct" : "incorrect");
+
+  const heading = document.createElement("strong");
+
+  heading.textContent = isCorrect
+    ? "✓ Bonne réponse !"
+    : "✕ Mauvaise réponse";
+
+  const correctAnswer = document.createElement("div");
+
+  correctAnswer.textContent =
+    "Réponse correcte : " + question.answer;
+
+  const correctOption = question.options.find(
+    option => option.key === question.answer
+  );
+
+  if (correctOption) {
+
+    correctAnswer.textContent +=
+      " — " + correctOption.text;
+
+  }
+
+  feedback.appendChild(heading);
+  feedback.appendChild(correctAnswer);
+
+  if (question.explanation) {
+
+    const explanation = document.createElement("div");
+
+    explanation.style.marginTop = "10px";
+
+    explanation.textContent =
+      "Explication : " + question.explanation;
+
+    feedback.appendChild(explanation);
+
+  }
+
+  document.getElementById("quizSubmitButton").style.display =
+    "none";
+
+  document.getElementById("quizNextButton").style.display =
+    "inline-block";
+
+  document.querySelector(".quiz-score").textContent =
+    "Score : " + quizScore + " / " + quizQuestions.length;
+
+  statusBox.textContent = "";
+
+}
+
+// NEXT QUIZ QUESTION
+
+function nextQuizQuestion() {
+
+  if (!quizAnswered) return;
+
+  if (currentQuizQuestion < quizQuestions.length - 1) {
+
+    currentQuizQuestion++;
+
+    quizSelectedAnswer = null;
+
+    quizAnswered = false;
+
+    displayQuiz();
+
+  } else {
+
+    displayQuizResult();
+
+  }
+
+}
+
+// DISPLAY FINAL QUIZ RESULT
+
+function displayQuizResult() {
+
+  const content = document.getElementById("resultContent");
+
+  const percentage = Math.round(
+    (quizScore / quizQuestions.length) * 100
+  );
+
+  let message = "";
+
+  if (percentage >= 80) {
+
+    message = "Excellent work! You have mastered this topic.";
+
+  } else if (percentage >= 50) {
+
+    message = "Good job! Keep practicing to improve.";
+
+  } else {
+
+    message = "Keep studying! You can try the quiz again.";
+
+  }
+
+  content.innerHTML = `
+
+    <div class="quiz-finish">
+
+      <div class="quiz-finish-icon">🏆</div>
+
+      <h3>Quiz completed!</h3>
+
+      <div class="quiz-final-score">
+        ${quizScore} / ${quizQuestions.length}
+      </div>
+
+      <div class="quiz-badge">
+        ${percentage}% correct answers
+      </div>
+
+      <p id="quizFinalMessage"></p>
+
+      <button class="quiz-restart" id="quizRestartButton">
+        ↻ Restart quiz
+      </button>
+
+    </div>
+
+  `;
+
+  document.getElementById("quizFinalMessage").textContent =
+    message;
+
+  document.getElementById("quizRestartButton")
+    .addEventListener("click", restartQuiz);
+
+}
+
+// RESTART QUIZ
+
+function restartQuiz() {
+
+  currentQuizQuestion = 0;
+
+  quizScore = 0;
+
+  quizSelectedAnswer = null;
+
+  quizAnswered = false;
+
+  displayQuiz();
 
 }
 
@@ -1550,6 +2468,7 @@ async function signUp() {
 
       await loadCourses();
       await loadStudyMaterials();
+      await loadAccount();
 
     } else {
 
@@ -1616,6 +2535,7 @@ async function signIn() {
 
     await loadCourses();
     await loadStudyMaterials();
+    await loadAccount();
 
   } catch (error) {
 
@@ -1656,6 +2576,10 @@ async function signOut() {
 
   document.getElementById("results").style.display = "none";
 
+  document.getElementById("generations").textContent = "0";
+
+  updateQuotaDisplay("free", 2);
+
   await loadCourses();
   await loadStudyMaterials();
 
@@ -1686,6 +2610,7 @@ async function checkSession() {
 
       await loadCourses();
       await loadStudyMaterials();
+      await loadAccount();
 
     } else {
 
@@ -1697,6 +2622,8 @@ async function checkSession() {
       await loadCourses();
       await loadStudyMaterials();
 
+      updateQuotaDisplay("free", 2);
+
     }
 
   } catch (error) {
@@ -1706,6 +2633,25 @@ async function checkSession() {
   }
 
 }
+
+// REFRESH SESSION WHEN AUTH CHANGES
+
+supabaseClient.auth.onAuthStateChange(async (event, session) => {
+
+  if (event === "SIGNED_IN" && session) {
+
+    document.getElementById("authBox").style.display = "none";
+
+    document.getElementById("logoutButton").style.display =
+      "inline-block";
+
+    await loadCourses();
+    await loadStudyMaterials();
+    await loadAccount();
+
+  }
+
+});
 
 checkSession();
 
@@ -1733,25 +2679,41 @@ async function generate(task) {
 
   try {
 
-   const {
-  data: { session },
-  error: sessionError
-} = await supabaseClient.auth.getSession();
+    // GET CURRENT SUPABASE SESSION
 
-if (sessionError || !session) {
-  throw new Error("Please log in to generate study materials.");
-}
+    const {
+      data: { session },
+      error: sessionError
+    } = await supabaseClient.auth.getSession();
 
-const response = await fetch("/api/generate", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": `Bearer ${session.access_token}`
-  },
+    if (sessionError || !session) {
+
+      throw new Error(
+        "Please log in to generate study materials."
+      );
+
+    }
+
+    // CALL SECURE API WITH USER TOKEN
+
+    const response = await fetch("/api/generate", {
+
+      method: "POST",
+
+      headers: {
+
+        "Content-Type": "application/json",
+
+        "Authorization": `Bearer ${session.access_token}`
+
+      },
 
       body: JSON.stringify({
+
         text: courseText,
+
         task: task
+
       })
 
     });
@@ -1760,6 +2722,12 @@ const response = await fetch("/api/generate", {
 
     if (!response.ok) {
 
+      if (response.status === 429) {
+
+        updateQuotaDisplay(data.plan, 0);
+
+      }
+
       throw new Error(
         data.error || "AI generation failed."
       );
@@ -1767,7 +2735,17 @@ const response = await fetch("/api/generate", {
     }
 
     if (typeof data.result !== "string" || !data.result.trim()) {
+
       throw new Error("The AI returned an empty result.");
+
+    }
+
+    // UPDATE QUOTA
+
+    if (data.plan && data.remaining !== undefined) {
+
+      updateQuotaDisplay(data.plan, data.remaining);
+
     }
 
     // DISPLAY AI RESULT
@@ -1802,6 +2780,32 @@ const response = await fetch("/api/generate", {
       }
 
       displayFlashcard();
+
+    } else if (task === "quiz") {
+
+      quizQuestions = parseQuiz(data.result);
+
+      currentQuizQuestion = 0;
+
+      quizScore = 0;
+
+      quizSelectedAnswer = null;
+
+      quizAnswered = false;
+
+      if (quizQuestions.length === 0) {
+
+        document.getElementById("resultContent").textContent =
+          data.result;
+
+        statusBox.textContent =
+          "Quiz generated, but its format could not be converted into interactive questions. Displaying the original text.";
+
+      } else {
+
+        displayQuiz();
+
+      }
 
     } else {
 
@@ -1844,8 +2848,17 @@ const response = await fetch("/api/generate", {
 
       await loadStudyMaterials();
 
-      statusBox.textContent =
-        "✓ Generation completed and saved!";
+      if (task === "quiz" && quizQuestions.length === 0) {
+
+        statusBox.textContent =
+          "✓ Quiz generated and saved. The original text is displayed because its format was not recognized.";
+
+      } else {
+
+        statusBox.textContent =
+          "✓ Generation completed and saved!";
+
+      }
 
     } catch (saveError) {
 
@@ -1866,6 +2879,8 @@ const response = await fetch("/api/generate", {
   } finally {
 
     setButtons(Boolean(courseText));
+
+    await loadAccount();
 
   }
 
