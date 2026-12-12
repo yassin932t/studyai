@@ -265,7 +265,13 @@ main{padding:20px}
 </main>
 </div>
 
-<script>
+<script
+
+const supabaseClient = window.supabase.createClient(
+  "https://ogsjtsvebdatkcntfjcn.supabase.co",
+  "sb_publishable_YYb_3dRWcaknKzFd2hTwVw_hHmsXdK3"
+);
+
 pdfjsLib.GlobalWorkerOptions.workerSrc =
 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -457,6 +463,73 @@ function previousFlashcard() {
     displayFlashcard();
   }
 }
+
+async function signUp() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const message = document.getElementById("authMessage");
+
+  if (!email || !password) {
+    message.textContent = "Enter your email and password.";
+    return;
+  }
+
+  message.textContent = "Creating your account...";
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  if (data.session) {
+    document.getElementById("authBox").style.display = "none";
+    message.textContent = "Account created successfully!";
+  } else {
+    message.textContent =
+      "Account created! Check your email to confirm your account.";
+  }
+}
+
+async function signIn() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const message = document.getElementById("authMessage");
+
+  if (!email || !password) {
+    message.textContent = "Enter your email and password.";
+    return;
+  }
+
+  message.textContent = "Logging in...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  document.getElementById("authBox").style.display = "none";
+  message.textContent = "Welcome to StudyAI!";
+}
+
+async function checkSession() {
+  const { data } = await supabaseClient.auth.getSession();
+
+  if (data.session) {
+    document.getElementById("authBox").style.display = "none";
+  }
+}
+
+checkSession();
 
 async function generate(task) {
 if (!courseText) return;
