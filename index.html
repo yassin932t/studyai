@@ -425,8 +425,25 @@ quiz: "◉ Your AI Quiz"
 document.getElementById("resultTitle").textContent =
 titles[task];
 
-document.getElementById("resultContent").textContent =
-data.result;
+
+if (task === "flashcards") {
+  flashcards = parseFlashcards(data.result);
+  currentFlashcard = 0;
+  showingAnswer = false;
+
+  if (flashcards.length === 0) {
+    throw new Error(
+      "Impossible de reconnaître les flashcards. Vérifie le format de génération."
+    );
+  }
+
+  displayFlashcard();
+
+} else {
+  document.getElementById("resultContent").textContent =
+    data.result;
+}
+
 
 document.getElementById("results").style.display = "block";
 document.getElementById("results").scrollIntoView({
