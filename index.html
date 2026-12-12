@@ -1432,7 +1432,19 @@ async function generate(task) {
       );
 
     }
+// SAVE AI RESULT AUTOMATICALLY
 
+const materialTitles = {
+  summary: "AI Summary",
+  flashcards: "Flashcards",
+  quiz: "Quiz"
+};
+
+await saveStudyMaterial(
+  materialTitles[task],
+  task,
+  data.result
+);
     const titles = {
 
       summary: "✦ Your AI Summary",
