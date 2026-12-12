@@ -5,38 +5,187 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>StudyAI – Your AI Study Assistant</title>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#f5f6ff;font-family:Arial,sans-serif}
-.app{display:flex;min-height:100vh}
-aside{width:235px;background:#10172b;padding:25px 18px;border-right:1px solid #29334c}
-.logo{font-size:26px;font-weight:800;color:#a78bfa;margin-bottom:40px}
-.logo span{color:white}
-nav a{display:block;color:#aeb8d0;text-decoration:none;padding:14px;border-radius:10px;margin:6px 0}
-nav a.active,nav a:hover{background:#29254d;color:white}
-main{flex:1;padding:35px;max-width:1250px;margin:auto;width:100%}
-h1{font-size:30px}
-h2{font-size:21px}
-.muted{color:#929db7}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-.avatar{background:#29254d;padding:13px;border-radius:50%}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:25px 0}
-.card{background:#151e33;border:1px solid #29334c;border-radius:15px;padding:20px}
-.number{font-size:28px;font-weight:bold;margin:12px 0}
-.upload{border:2px dashed #6654a8;border-radius:18px;text-align:center;padding:35px 20px;background:#15152c;margin-top:20px}
-button{border:0;border-radius:9px;background:#8b5cf6;color:white;padding:12px 17px;font-weight:bold;cursor:pointer;margin:5px}
-button:hover{background:#7544dc}
-button:disabled{opacity:.5;cursor:not-allowed}
-input{display:none}
-#filename{margin:15px;color:#c4b5fd;overflow-wrap:anywhere}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.result{display:none;background:#151e33;border:1px solid #29334c;border-radius:16px;padding:25px;margin-top:25px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.result h2{color:#c4b5fd}
-#status{margin-top:15px;color:#c4b5fd;min-height:22px}
-    
-/* INTERACTIVE FLASHCARDS */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b1020;
+  color: #f5f6ff;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+aside {
+  width: 235px;
+  background: #10172b;
+  padding: 25px 18px;
+  border-right: 1px solid #29334c;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 800;
+  color: #a78bfa;
+  margin-bottom: 40px;
+}
+
+.logo span {
+  color: white;
+}
+
+nav a {
+  display: block;
+  color: #aeb8d0;
+  text-decoration: none;
+  padding: 14px;
+  border-radius: 10px;
+  margin: 6px 0;
+}
+
+nav a.active,
+nav a:hover {
+  background: #29254d;
+  color: white;
+}
+
+main {
+  flex: 1;
+  padding: 35px;
+  max-width: 1250px;
+  margin: auto;
+  width: 100%;
+}
+
+h1 {
+  font-size: 30px;
+}
+
+h2 {
+  font-size: 21px;
+}
+
+.muted {
+  color: #929db7;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.avatar {
+  background: #29254d;
+  padding: 13px;
+  border-radius: 50%;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 25px 0;
+}
+
+.card {
+  background: #151e33;
+  border: 1px solid #29334c;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.number {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.upload {
+  border: 2px dashed #6654a8;
+  border-radius: 18px;
+  text-align: center;
+  padding: 35px 20px;
+  background: #15152c;
+  margin-top: 20px;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  background: #8b5cf6;
+  color: white;
+  padding: 12px 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button:hover {
+  background: #7544dc;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+input {
+  display: none;
+}
+
+#filename {
+  margin: 15px;
+  color: #c4b5fd;
+  overflow-wrap: anywhere;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.result {
+  display: none;
+  background: #151e33;
+  border: 1px solid #29334c;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 25px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.result h2 {
+  color: #c4b5fd;
+}
+
+#status {
+  margin-top: 15px;
+  color: #c4b5fd;
+  min-height: 22px;
+}
+
+#error {
+  color: #fb7185;
+}
+
+/* FLASHCARDS */
+
 .flashcard-container {
   margin-top: 20px;
 }
@@ -111,8 +260,8 @@ input{display:none}
   margin-top: 12px;
 }
 
-#error{color:#fb7185}
 /* AUTHENTICATION */
+
 .auth-box {
   max-width: 430px;
   margin: 35px auto;
@@ -155,125 +304,207 @@ input{display:none}
   min-height: 20px;
 }
 
-@media(max-width:750px){
-.app{display:block}
-aside{width:100%;padding:15px}
-.logo{margin-bottom:10px}
-nav{display:flex;overflow:auto}
-nav a{white-space:nowrap}
-main{padding:20px}
-.cards{grid-template-columns:1fr}
+@media(max-width:750px) {
+  .app {
+    display: block;
+  }
+
+  aside {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .logo {
+    margin-bottom: 10px;
+  }
+
+  nav {
+    display: flex;
+    overflow: auto;
+  }
+
+  nav a {
+    white-space: nowrap;
+  }
+
+  main {
+    padding: 20px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <div class="app">
+
 <aside>
-<div class="logo">Study<span>AI</span> ✦</div>
-<nav>
-<a href="#" class="active">⌂ Dashboard</a>
-<a href="#upload">▤ My Courses</a>
-<a href="#results">✦ AI Summaries</a>
-<a href="#results">▣ Flashcards</a>
-<a href="#results">◉ Quizzes</a>
-</nav>
+  <div class="logo">Study<span>AI</span> ✦</div>
+
+  <nav>
+    <a href="#" class="active">⌂ Dashboard</a>
+    <a href="#upload">▤ My Courses</a>
+    <a href="#results">✦ AI Summaries</a>
+    <a href="#results">▣ Flashcards</a>
+    <a href="#results">◉ Quizzes</a>
+  </nav>
 </aside>
 
 <main>
 
-<main>
-
 <!-- AUTHENTICATION -->
+
 <div class="auth-box" id="authBox">
   <h2>Welcome to StudyAI ✦</h2>
+
   <p class="muted" style="text-align:center">
     Connect to your personal study space.
   </p>
 
   <div class="auth-form">
-    <input type="email" id="authEmail"
-      placeholder="Your email address"
-      autocomplete="email">
 
-    <input type="password" id="authPassword"
+    <input
+      type="email"
+      id="authEmail"
+      placeholder="Your email address"
+      autocomplete="email"
+    >
+
+    <input
+      type="password"
+      id="authPassword"
       placeholder="Your password"
-      autocomplete="current-password">
+      autocomplete="current-password"
+    >
 
     <button onclick="signUp()">Create an account</button>
     <button onclick="signIn()">Log in</button>
+
   </div>
 
   <div class="auth-message" id="authMessage"></div>
 </div>
 
+<!-- DASHBOARD -->
+
 <div class="top">
   <div>
     <h1>Welcome to StudyAI 👋</h1>
+    <p class="muted">Your personal AI study assistant.</p>
+  </div>
 
-<div class="top">
-<div>
-<h1>Welcome to StudyAI 👋</h1>
-<p class="muted">Your personal AI study assistant.</p>
-</div>
-<div class="avatar">🎓</div>
+  <div class="avatar">🎓</div>
 </div>
 
 <h2>Your learning dashboard</h2>
+
 <div class="cards">
-<div class="card">
-<div class="muted">Documents</div>
-<div class="number" id="documents">0</div>
-<div class="muted">Uploaded courses</div>
+
+  <div class="card">
+    <div class="muted">Documents</div>
+    <div class="number" id="documents">0</div>
+    <div class="muted">Uploaded courses</div>
+  </div>
+
+  <div class="card">
+    <div class="muted">AI generations</div>
+    <div class="number" id="generations">0</div>
+    <div class="muted">Study tools used</div>
+  </div>
+
+  <div class="card">
+    <div class="muted">Study tools</div>
+    <div class="number">3</div>
+    <div class="muted">Available AI tools</div>
+  </div>
+
 </div>
-<div class="card">
-<div class="muted">AI generations</div>
-<div class="number" id="generations">0</div>
-<div class="muted">Study tools used</div>
-</div>
-<div class="card">
-<div class="muted">Study tools</div>
-<div class="number">3</div>
-<div class="muted">Available AI tools</div>
-</div>
-</div>
+
+<!-- PDF UPLOAD -->
 
 <section id="upload">
-<h2>Turn your courses into knowledge</h2>
-<p class="muted">Upload a PDF and let AI help you study.</p>
 
-<div class="upload">
-<div style="font-size:40px">📄</div>
-<h3>Upload your course</h3>
-<p class="muted">PDF files only (maximum 10 MB).</p>
-<button onclick="document.getElementById('pdf').click()">Choose PDF</button>
-<input id="pdf" type="file" accept=".pdf,application/pdf">
-<div id="filename">No document selected</div>
-<div class="tools">
-<button id="summary" onclick="generate('summary')" disabled>✦ AI Summary</button>
-<button id="flashcards" onclick="generate('flashcards')" disabled>▣ Flashcards</button>
-<button id="quiz" onclick="generate('quiz')" disabled>◉ Generate Quiz</button>
-</div>
-<div id="status"></div>
-<div id="error"></div>
-</div>
+  <h2>Turn your courses into knowledge</h2>
+
+  <p class="muted">
+    Upload a PDF and let AI help you study.
+  </p>
+
+  <div class="upload">
+
+    <div style="font-size:40px">📄</div>
+
+    <h3>Upload your course</h3>
+
+    <p class="muted">
+      PDF files only (maximum 10 MB).
+    </p>
+
+    <button onclick="document.getElementById('pdf').click()">
+      Choose PDF
+    </button>
+
+    <input
+      id="pdf"
+      type="file"
+      accept=".pdf,application/pdf"
+    >
+
+    <div id="filename">No document selected</div>
+
+    <div class="tools">
+
+      <button id="summary" onclick="generate('summary')" disabled>
+        ✦ AI Summary
+      </button>
+
+      <button id="flashcards" onclick="generate('flashcards')" disabled>
+        ▣ Flashcards
+      </button>
+
+      <button id="quiz" onclick="generate('quiz')" disabled>
+        ◉ Generate Quiz
+      </button>
+
+    </div>
+
+    <div id="status"></div>
+    <div id="error"></div>
+
+  </div>
+
 </section>
+
+<!-- RESULTS -->
 
 <section id="results" class="result">
-<h2 id="resultTitle">Your study results</h2>
-<div id="resultContent"></div>
+
+  <h2 id="resultTitle">Your study results</h2>
+
+  <div id="resultContent"></div>
+
 </section>
+
 </main>
 </div>
 
-<script
+<script>
+
+// SUPABASE CONFIGURATION
 
 const supabaseClient = window.supabase.createClient(
   "https://ogsjtsvebdatkcntfjcn.supabase.co",
   "sb_publishable_YYb_3dRWcaknKzFd2hTwVw_hHmsXdK3"
 );
 
+// PDF CONFIGURATION
+
 pdfjsLib.GlobalWorkerOptions.workerSrc =
-'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
 let courseText = "";
 let generationCount = 0;
@@ -282,94 +513,137 @@ const fileInput = document.getElementById("pdf");
 const statusBox = document.getElementById("status");
 const errorBox = document.getElementById("error");
 
+// PDF READING
+
 fileInput.addEventListener("change", async () => {
-const file = fileInput.files[0];
-if (!file) return;
 
-resetMessages();
+  const file = fileInput.files[0];
 
-if (file.type !== "application/pdf" &&
-    !file.name.toLowerCase().endsWith(".pdf")) {
-showError("Please select a PDF file.");
-return;
-}
+  if (!file) return;
 
-if (file.size > 10 * 1024 * 1024) {
-showError("The PDF must be smaller than 10 MB.");
-return;
-}
+  resetMessages();
 
-document.getElementById("filename").textContent = file.name;
-statusBox.textContent = "Reading your PDF...";
-setButtons(false);
+  if (
+    file.type !== "application/pdf" &&
+    !file.name.toLowerCase().endsWith(".pdf")
+  ) {
+    showError("Please select a PDF file.");
+    return;
+  }
 
-try {
-const buffer = await file.arrayBuffer();
-const pdf = await pdfjsLib.getDocument({
-data: new Uint8Array(buffer)
-}).promise;
+  if (file.size > 10 * 1024 * 1024) {
+    showError("The PDF must be smaller than 10 MB.");
+    return;
+  }
 
-let extracted = "";
+  document.getElementById("filename").textContent = file.name;
 
-for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-const page = await pdf.getPage(pageNum);
-const content = await page.getTextContent();
-const pageText = content.items
-.map(item => item.str || "")
-.join(" ");
-extracted += pageText + "\n";
-}
+  statusBox.textContent = "Reading your PDF...";
 
-courseText = extracted.trim();
+  setButtons(false);
 
-if (!courseText) {
-throw new Error("No readable text found. This may be a scanned PDF.");
-}
+  try {
 
-if (courseText.length < 50) {
-throw new Error("Not enough readable text was found.");
-}
+    const buffer = await file.arrayBuffer();
 
-document.getElementById("documents").textContent = "1";
-statusBox.textContent =
-"✓ PDF ready! " + pdf.numPages + " pages extracted.";
-setButtons(true);
+    const pdf = await pdfjsLib.getDocument({
+      data: new Uint8Array(buffer)
+    }).promise;
 
-} catch (error) {
-courseText = "";
-setButtons(false);
-showError(error.message || "Unable to read this PDF.");
-}
+    let extracted = "";
+
+    for (
+      let pageNum = 1;
+      pageNum <= pdf.numPages;
+      pageNum++
+    ) {
+
+      const page = await pdf.getPage(pageNum);
+
+      const content = await page.getTextContent();
+
+      const pageText = content.items
+        .map(item => item.str || "")
+        .join(" ");
+
+      extracted += pageText + "\n";
+    }
+
+    courseText = extracted.trim();
+
+    if (!courseText) {
+      throw new Error(
+        "No readable text found. This may be a scanned PDF."
+      );
+    }
+
+    if (courseText.length < 50) {
+      throw new Error("Not enough readable text was found.");
+    }
+
+    document.getElementById("documents").textContent = "1";
+
+    statusBox.textContent =
+      "✓ PDF ready! " + pdf.numPages + " pages extracted.";
+
+    setButtons(true);
+
+  } catch (error) {
+
+    courseText = "";
+
+    setButtons(false);
+
+    showError(error.message || "Unable to read this PDF.");
+
+  }
+
 });
+
+// BUTTON MANAGEMENT
 
 function setButtons(enabled) {
-["summary","flashcards","quiz"].forEach(id => {
-document.getElementById(id).disabled = !enabled;
-});
+
+  ["summary", "flashcards", "quiz"].forEach(id => {
+
+    document.getElementById(id).disabled = !enabled;
+
+  });
+
 }
 
 function resetMessages() {
-statusBox.textContent = "";
-errorBox.textContent = "";
+
+  statusBox.textContent = "";
+  errorBox.textContent = "";
+
 }
 
 function showError(message) {
-errorBox.textContent = message;
-statusBox.textContent = "";
+
+  errorBox.textContent = message;
+  statusBox.textContent = "";
+
 }
+
+// FLASHCARDS VARIABLES
 
 let flashcards = [];
 let currentFlashcard = 0;
 let showingAnswer = false;
 
+// FLASHCARDS PARSER
+
 function parseFlashcards(rawText) {
+
   const text = rawText.replace(/\r/g, "");
 
-  // Format : Flashcard 1 / Question / Réponse
   const blocks = text.split(/(?=Flashcard\s*\d+)/i);
+
   const cards = [];
 
   blocks.forEach(block => {
+
     const questionMatch = block.match(
       /(?:Question\s*[:：]\s*)([\s\S]*?)(?=Réponse\s*[:：]|Answer\s*[:：]|$)/i
     );
@@ -379,6 +653,7 @@ function parseFlashcards(rawText) {
     );
 
     if (questionMatch && answerMatch) {
+
       const question = questionMatch[1]
         .replace(/\*\*/g, "")
         .trim();
@@ -388,16 +663,28 @@ function parseFlashcards(rawText) {
         .trim();
 
       if (question && answer) {
-        cards.push({ question, answer });
+
+        cards.push({
+          question,
+          answer
+        });
+
       }
+
     }
+
   });
 
   return cards;
+
 }
 
+// DISPLAY FLASHCARDS
+
 function displayFlashcard() {
+
   const card = flashcards[currentFlashcard];
+
   if (!card) return;
 
   const content = document.getElementById("resultContent");
@@ -406,8 +693,11 @@ function displayFlashcard() {
     ((currentFlashcard + 1) / flashcards.length) * 100;
 
   content.innerHTML = `
+
     <div class="flashcard-container">
+
       <div class="flashcard" onclick="flipFlashcard()">
+
         <div class="flashcard-label">
           ${showingAnswer ? "RÉPONSE" : "QUESTION"}
         </div>
@@ -415,200 +705,357 @@ function displayFlashcard() {
         <div class="flashcard-text"></div>
 
         <div class="flashcard-hint">
-          Clique sur la carte pour ${showingAnswer ? "revoir la question" : "voir la réponse"}
+          Clique sur la carte pour
+          ${showingAnswer ? "revoir la question" : "voir la réponse"}
         </div>
+
       </div>
 
       <div class="flashcard-controls">
-        <button onclick="previousFlashcard()" ${currentFlashcard === 0 ? "disabled" : ""}>
+
+        <button
+          onclick="previousFlashcard()"
+          ${currentFlashcard === 0 ? "disabled" : ""}
+        >
           ← Précédent
         </button>
 
-        <button onclick="nextFlashcard()" ${currentFlashcard === flashcards.length - 1 ? "disabled" : ""}>
+        <button
+          onclick="nextFlashcard()"
+          ${currentFlashcard === flashcards.length - 1 ? "disabled" : ""}
+        >
           Suivant →
         </button>
+
       </div>
 
       <div class="flashcard-progress">
-        <div class="flashcard-progress-bar" style="width:${percentage}%"></div>
+
+        <div
+          class="flashcard-progress-bar"
+          style="width:${percentage}%"
+        ></div>
+
       </div>
 
       <div class="flashcard-counter">
         Carte ${currentFlashcard + 1} sur ${flashcards.length}
       </div>
+
     </div>
+
   `;
 
   content.querySelector(".flashcard-text").textContent =
     showingAnswer ? card.answer : card.question;
+
 }
+
+// FLIP FLASHCARD
 
 function flipFlashcard() {
+
   showingAnswer = !showingAnswer;
+
   displayFlashcard();
+
 }
+
+// NEXT FLASHCARD
 
 function nextFlashcard() {
+
   if (currentFlashcard < flashcards.length - 1) {
+
     currentFlashcard++;
+
     showingAnswer = false;
+
     displayFlashcard();
+
   }
+
 }
+
+// PREVIOUS FLASHCARD
 
 function previousFlashcard() {
+
   if (currentFlashcard > 0) {
+
     currentFlashcard--;
+
     showingAnswer = false;
+
     displayFlashcard();
+
   }
+
 }
 
+// CREATE ACCOUNT
+
 async function signUp() {
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-  const message = document.getElementById("authMessage");
+
+  const email =
+    document.getElementById("authEmail").value.trim();
+
+  const password =
+    document.getElementById("authPassword").value;
+
+  const message =
+    document.getElementById("authMessage");
 
   if (!email || !password) {
-    message.textContent = "Enter your email and password.";
+
+    message.textContent =
+      "Enter your email and password.";
+
     return;
+
   }
 
   message.textContent = "Creating your account...";
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password
-  });
+  try {
 
-  if (error) {
-    message.textContent = error.message;
-    return;
-  }
+    const { data, error } =
+      await supabaseClient.auth.signUp({
+        email,
+        password
+      });
 
-  if (data.session) {
-    document.getElementById("authBox").style.display = "none";
-    message.textContent = "Account created successfully!";
-  } else {
+    if (error) {
+
+      message.textContent = error.message;
+
+      return;
+
+    }
+
+    if (data.session) {
+
+      document.getElementById("authBox").style.display = "none";
+
+      message.textContent =
+        "Account created successfully!";
+
+    } else {
+
+      message.textContent =
+        "Account created! Check your email to confirm your account.";
+
+    }
+
+  } catch (error) {
+
     message.textContent =
-      "Account created! Check your email to confirm your account.";
+      error.message || "Unable to create your account.";
+
   }
+
 }
 
+// LOG IN
+
 async function signIn() {
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-  const message = document.getElementById("authMessage");
+
+  const email =
+    document.getElementById("authEmail").value.trim();
+
+  const password =
+    document.getElementById("authPassword").value;
+
+  const message =
+    document.getElementById("authMessage");
 
   if (!email || !password) {
-    message.textContent = "Enter your email and password.";
+
+    message.textContent =
+      "Enter your email and password.";
+
     return;
+
   }
 
   message.textContent = "Logging in...";
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
+  try {
 
-  if (error) {
-    message.textContent = error.message;
-    return;
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) {
+
+      message.textContent = error.message;
+
+      return;
+
+    }
+
+    document.getElementById("authBox").style.display = "none";
+
+    message.textContent = "Welcome to StudyAI!";
+
+  } catch (error) {
+
+    message.textContent =
+      error.message || "Unable to log in.";
+
   }
 
-  document.getElementById("authBox").style.display = "none";
-  message.textContent = "Welcome to StudyAI!";
 }
 
-async function checkSession() {
-  const { data } = await supabaseClient.auth.getSession();
+// CHECK EXISTING SESSION
 
-  if (data.session) {
-    document.getElementById("authBox").style.display = "none";
+async function checkSession() {
+
+  try {
+
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) {
+      console.error(error);
+      return;
+    }
+
+    if (data.session) {
+
+      document.getElementById("authBox").style.display = "none";
+
+    }
+
+  } catch (error) {
+
+    console.error("Session error:", error);
+
   }
+
 }
 
 checkSession();
 
+// AI GENERATION
+
 async function generate(task) {
-if (!courseText) return;
 
-resetMessages();
-setButtons(false);
+  if (!courseText) return;
 
-const labels = {
-summary: "Generating your AI summary...",
-flashcards: "Creating your flashcards...",
-quiz: "Preparing your quiz..."
-};
+  resetMessages();
 
-statusBox.textContent = labels[task];
+  setButtons(false);
 
-try {
-const response = await fetch("/api/generate", {
-method: "POST",
-headers: {
-"Content-Type": "application/json"
-},
-body: JSON.stringify({
-text: courseText,
-task: task
-})
-});
+  const labels = {
 
-const data = await response.json();
+    summary: "Generating your AI summary...",
 
-if (!response.ok) {
-throw new Error(data.error || "AI generation failed.");
-}
+    flashcards: "Creating your flashcards...",
 
-const titles = {
-summary: "✦ Your AI Summary",
-flashcards: "▣ Your Flashcards",
-quiz: "◉ Your AI Quiz"
-};
+    quiz: "Preparing your quiz..."
 
-document.getElementById("resultTitle").textContent =
-titles[task];
+  };
 
+  statusBox.textContent = labels[task];
 
-if (task === "flashcards") {
-  flashcards = parseFlashcards(data.result);
-  currentFlashcard = 0;
-  showingAnswer = false;
+  try {
 
-  if (flashcards.length === 0) {
-    throw new Error(
-      "Impossible de reconnaître les flashcards. Vérifie le format de génération."
+    const response = await fetch("/api/generate", {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        text: courseText,
+        task: task
+      })
+
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+
+      throw new Error(
+        data.error || "AI generation failed."
+      );
+
+    }
+
+    const titles = {
+
+      summary: "✦ Your AI Summary",
+
+      flashcards: "▣ Your Flashcards",
+
+      quiz: "◉ Your AI Quiz"
+
+    };
+
+    document.getElementById("resultTitle").textContent =
+      titles[task];
+
+    if (task === "flashcards") {
+
+      flashcards = parseFlashcards(data.result);
+
+      currentFlashcard = 0;
+
+      showingAnswer = false;
+
+      if (flashcards.length === 0) {
+
+        throw new Error(
+          "Impossible de reconnaître les flashcards. Vérifie le format de génération."
+        );
+
+      }
+
+      displayFlashcard();
+
+    } else {
+
+      document.getElementById("resultContent").textContent =
+        data.result;
+
+    }
+
+    document.getElementById("results").style.display =
+      "block";
+
+    document.getElementById("results").scrollIntoView({
+      behavior: "smooth"
+    });
+
+    generationCount++;
+
+    document.getElementById("generations").textContent =
+      generationCount;
+
+    statusBox.textContent =
+      "✓ Generation completed!";
+
+  } catch (error) {
+
+    showError(
+      error.message || "Something went wrong."
     );
+
+  } finally {
+
+    setButtons(true);
+
   }
 
-  displayFlashcard();
-
-} else {
-  document.getElementById("resultContent").textContent =
-    data.result;
 }
 
-
-document.getElementById("results").style.display = "block";
-document.getElementById("results").scrollIntoView({
-behavior: "smooth"
-});
-
-generationCount++;
-document.getElementById("generations").textContent =
-generationCount;
-
-statusBox.textContent = "✓ Generation completed!";
-
-} catch (error) {
-showError(error.message || "Something went wrong.");
-} finally {
-setButtons(true);
-}
-}
 </script>
+
 </body>
 </html>
