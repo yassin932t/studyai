@@ -666,6 +666,35 @@ async function saveCourse(title, content) {
   return data;
 }
 
+async function saveStudyMaterial(title, type, content) {
+
+  const {
+    data: { user },
+    error: userError
+  } = await supabaseClient.auth.getUser();
+
+  if (userError || !user) {
+    throw new Error("Please log in to save your study material.");
+  }
+
+  const { data, error } = await supabaseClient
+    .from("study_materials")
+    .insert({
+      user_id: user.id,
+      title: title,
+      material_type: type,
+      content: content
+    })
+    .select()
+    .single();
+
+  if (error) {
+    throw new Error("Study material saving failed: " + error.message);
+  }
+
+  return data;
+}
+
 // LOAD SAVED COURSES
 
 async function loadCourses() {
