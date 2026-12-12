@@ -278,6 +278,112 @@ errorBox.textContent = message;
 statusBox.textContent = "";
 }
 
+let flashcards = [];
+let currentFlashcard = 0;
+let showingAnswer = false;
+
+function parseFlashcards(rawText) {
+  const text = rawText.replace(/\r/g, "");
+
+  // Format : Flashcard 1 / Question / Réponse
+  const blocks = text.split(/(?=Flashcard\s*\d+)/i);
+  const cards = [];
+
+  blocks.forEach(block => {
+    const questionMatch = block.match(
+      /(?:Question\s*[:：]\s*)([\s\S]*?)(?=Réponse\s*[:：]|Answer\s*[:：]|$)/i
+    );
+
+    const answerMatch = block.match(
+      /(?:Réponse|Answer)\s*[:：]\s*([\s\S]*)/i
+    );
+
+    if (questionMatch && answerMatch) {
+      const question = questionMatch[1]
+        .replace(/\*\*/g, "")
+        .trim();
+
+      const answer = answerMatch[1]
+        .replace(/\*\*/g, "")
+        .trim();
+
+      if (question && answer) {
+        cards.push({ question, answer });
+      }
+    }
+  });
+
+  return cards;
+}
+
+function displayFlashcard() {
+  const card = flashcards[currentFlashcard];
+  if (!card) return;
+
+  const content = document.getElementById("resultContent");
+
+  const percentage =
+    ((currentFlashcard + 1) / flashcards.length) * 100;
+
+  content.innerHTML = `
+    <div class="flashcard-container">
+      <div class="flashcard" onclick="flipFlashcard()">
+        <div class="flashcard-label">
+          ${showingAnswer ? "RÉPONSE" : "QUESTION"}
+        </div>
+
+        <div class="flashcard-text"></div>
+
+        <div class="flashcard-hint">
+          Clique sur la carte pour ${showingAnswer ? "revoir la question" : "voir la réponse"}
+        </div>
+      </div>
+
+      <div class="flashcard-controls">
+        <button onclick="previousFlashcard()" ${currentFlashcard === 0 ? "disabled" : ""}>
+          ← Précédent
+        </button>
+
+        <button onclick="nextFlashcard()" ${currentFlashcard === flashcards.length - 1 ? "disabled" : ""}>
+          Suivant →
+        </button>
+      </div>
+
+      <div class="flashcard-progress">
+        <div class="flashcard-progress-bar" style="width:${percentage}%"></div>
+      </div>
+
+      <div class="flashcard-counter">
+        Carte ${currentFlashcard + 1} sur ${flashcards.length}
+      </div>
+    </div>
+  `;
+
+  content.querySelector(".flashcard-text").textContent =
+    showingAnswer ? card.answer : card.question;
+}
+
+function flipFlashcard() {
+  showingAnswer = !showingAnswer;
+  displayFlashcard();
+}
+
+function nextFlashcard() {
+  if (currentFlashcard < flashcards.length - 1) {
+    currentFlashcard++;
+    showingAnswer = false;
+    displayFlashcard();
+  }
+}
+
+function previousFlashcard() {
+  if (currentFlashcard > 0) {
+    currentFlashcard--;
+    showingAnswer = false;
+    displayFlashcard();
+  }
+}
+
 async function generate(task) {
 if (!courseText) return;
 
