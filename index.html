@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,6 +32,7 @@ aside {
   background: #10172b;
   padding: 25px 18px;
   border-right: 1px solid #29334c;
+  flex-shrink: 0;
 }
 
 .logo {
@@ -65,6 +67,7 @@ main {
   max-width: 1250px;
   margin: auto;
   width: 100%;
+  min-width: 0;
 }
 
 h1 {
@@ -84,6 +87,7 @@ h2 {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 30px;
+  gap: 15px;
 }
 
 .avatar {
@@ -130,15 +134,18 @@ button {
   font-weight: bold;
   cursor: pointer;
   margin: 5px;
+  transition: background .2s, transform .2s;
 }
 
 button:hover {
   background: #7544dc;
+  transform: translateY(-1px);
 }
 
 button:disabled {
   opacity: .5;
   cursor: not-allowed;
+  transform: none;
 }
 
 input {
@@ -156,6 +163,7 @@ input {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 18px;
+  justify-content: center;
 }
 
 .result {
@@ -182,6 +190,7 @@ input {
 
 #error {
   color: #fb7185;
+  margin-top: 8px;
 }
 
 /* FLASHCARDS */
@@ -202,12 +211,14 @@ input {
   align-items: center;
   text-align: center;
   cursor: pointer;
-  transition: transform .25s, border-color .25s;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+  box-shadow: 0 12px 35px rgba(0,0,0,.2);
 }
 
 .flashcard:hover {
   transform: translateY(-3px);
   border-color: #c4b5fd;
+  box-shadow: 0 15px 40px rgba(139,92,246,.15);
 }
 
 .flashcard-label {
@@ -223,6 +234,7 @@ input {
   line-height: 1.6;
   font-weight: bold;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .flashcard-hint {
@@ -304,6 +316,84 @@ input {
   min-height: 20px;
 }
 
+/* MY COURSES */
+
+.courses-section {
+  margin: 35px 0;
+}
+
+.courses-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.course-item {
+  background: #151e33;
+  border: 1px solid #29334c;
+  border-radius: 15px;
+  padding: 18px;
+  min-width: 0;
+}
+
+.course-item h3 {
+  color: #c4b5fd;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  margin-top: 0;
+}
+
+.course-date {
+  color: #929db7;
+  font-size: 12px;
+  margin: 10px 0;
+}
+
+.course-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.course-actions button {
+  font-size: 12px;
+  padding: 9px 11px;
+}
+
+.delete-button {
+  background: #9f354d;
+}
+
+.delete-button:hover {
+  background: #c2415d;
+}
+
+.empty-courses {
+  background: #151e33;
+  border: 1px dashed #6654a8;
+  border-radius: 15px;
+  padding: 25px;
+  color: #929db7;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#logoutButton {
+  background: #29334c;
+  display: none;
+}
+
+#logoutButton:hover {
+  background: #3a4765;
+}
+
 @media(max-width:750px) {
   .app {
     display: block;
@@ -334,6 +424,18 @@ input {
   .cards {
     grid-template-columns: 1fr;
   }
+
+  .top {
+    align-items: flex-start;
+  }
+
+  .flashcard {
+    padding: 25px 18px;
+  }
+
+  .flashcard-text {
+    font-size: 18px;
+  }
 }
 </style>
 </head>
@@ -347,7 +449,7 @@ input {
 
   <nav>
     <a href="#" class="active">⌂ Dashboard</a>
-    <a href="#upload">▤ My Courses</a>
+    <a href="#courses">▤ My Courses</a>
     <a href="#results">✦ AI Summaries</a>
     <a href="#results">▣ Flashcards</a>
     <a href="#results">◉ Quizzes</a>
@@ -397,7 +499,10 @@ input {
     <p class="muted">Your personal AI study assistant.</p>
   </div>
 
-  <div class="avatar">🎓</div>
+  <div class="account-actions">
+    <div class="avatar">🎓</div>
+    <button id="logoutButton" onclick="signOut()">Log out</button>
+  </div>
 </div>
 
 <h2>Your learning dashboard</h2>
@@ -423,6 +528,24 @@ input {
   </div>
 
 </div>
+
+<!-- MY COURSES -->
+
+<section id="courses" class="courses-section">
+
+  <h2>▤ My Courses</h2>
+
+  <p class="muted">
+    Your saved courses are available here whenever you log in.
+  </p>
+
+  <div id="coursesList" class="courses-list">
+    <div class="empty-courses">
+      Log in to see your saved courses.
+    </div>
+  </div>
+
+</section>
 
 <!-- PDF UPLOAD -->
 
@@ -513,7 +636,10 @@ const fileInput = document.getElementById("pdf");
 const statusBox = document.getElementById("status");
 const errorBox = document.getElementById("error");
 
+// SAVE COURSE
+
 async function saveCourse(title, content) {
+
   const {
     data: { user },
     error: userError
@@ -540,6 +666,199 @@ async function saveCourse(title, content) {
   return data;
 }
 
+// LOAD SAVED COURSES
+
+async function loadCourses() {
+
+  const coursesList = document.getElementById("coursesList");
+
+  coursesList.innerHTML = "";
+
+  const {
+    data: { user },
+    error: userError
+  } = await supabaseClient.auth.getUser();
+
+  if (userError || !user) {
+
+    coursesList.textContent =
+      "Log in to see your saved courses.";
+
+    document.getElementById("documents").textContent = "0";
+
+    return;
+  }
+
+  const { data: courses, error } = await supabaseClient
+    .from("courses")
+    .select("id, title, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+
+    coursesList.textContent =
+      "Unable to load your courses: " + error.message;
+
+    return;
+  }
+
+  document.getElementById("documents").textContent =
+    courses.length;
+
+  if (!courses || courses.length === 0) {
+
+    const empty = document.createElement("div");
+
+    empty.className = "empty-courses";
+
+    empty.textContent =
+      "No courses saved yet. Upload your first PDF!";
+
+    coursesList.appendChild(empty);
+
+    return;
+  }
+
+  courses.forEach(course => {
+
+    const card = document.createElement("div");
+
+    card.className = "course-item";
+
+    const title = document.createElement("h3");
+
+    title.textContent = "📄 " + course.title;
+
+    const date = document.createElement("div");
+
+    date.className = "course-date";
+
+    date.textContent = course.created_at
+      ? new Date(course.created_at).toLocaleDateString()
+      : "Date unavailable";
+
+    const actions = document.createElement("div");
+
+    actions.className = "course-actions";
+
+    const openButton = document.createElement("button");
+
+    openButton.textContent = "Open course";
+
+    openButton.addEventListener("click", () => {
+      openCourse(course.id);
+    });
+
+    const deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "Delete";
+
+    deleteButton.className = "delete-button";
+
+    deleteButton.addEventListener("click", () => {
+      deleteCourse(course.id);
+    });
+
+    actions.appendChild(openButton);
+    actions.appendChild(deleteButton);
+
+    card.appendChild(title);
+    card.appendChild(date);
+    card.appendChild(actions);
+
+    coursesList.appendChild(card);
+
+  });
+
+}
+
+// OPEN A SAVED COURSE
+
+async function openCourse(courseId) {
+
+  resetMessages();
+
+  statusBox.textContent = "Loading your course...";
+
+  try {
+
+    const { data, error } = await supabaseClient
+      .from("courses")
+      .select("id, title, content")
+      .eq("id", courseId)
+      .single();
+
+    if (error) {
+      throw error;
+    }
+
+    courseText = data.content;
+
+    document.getElementById("filename").textContent =
+      data.title;
+
+    setButtons(true);
+
+    statusBox.textContent =
+      "✓ Course loaded! You can now use the AI tools.";
+
+    document.getElementById("upload").scrollIntoView({
+      behavior: "smooth"
+    });
+
+  } catch (error) {
+
+    showError(
+      error.message || "Unable to open this course."
+    );
+
+  }
+
+}
+
+// DELETE A SAVED COURSE
+
+async function deleteCourse(courseId) {
+
+  const confirmed = confirm(
+    "Are you sure you want to delete this course?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+
+    const { error } = await supabaseClient
+      .from("courses")
+      .delete()
+      .eq("id", courseId);
+
+    if (error) {
+      throw error;
+    }
+
+    if (courseText) {
+      courseText = "";
+      setButtons(false);
+      document.getElementById("filename").textContent =
+        "No document selected";
+    }
+
+    await loadCourses();
+
+    statusBox.textContent =
+      "✓ Course deleted successfully!";
+
+  } catch (error) {
+
+    showError(
+      error.message || "Unable to delete this course."
+    );
+
+  }
+
+}
+
 // PDF READING
 
 fileInput.addEventListener("change", async () => {
@@ -563,7 +882,8 @@ fileInput.addEventListener("change", async () => {
     return;
   }
 
-  document.getElementById("filename").textContent = file.name;
+  document.getElementById("filename").textContent =
+    file.name;
 
   statusBox.textContent = "Reading your PDF...";
 
@@ -594,34 +914,35 @@ fileInput.addEventListener("change", async () => {
         .join(" ");
 
       extracted += pageText + "\n";
+
     }
 
-  
-courseText = extracted.trim();
+    courseText = extracted.trim();
 
-if (!courseText) {
-  throw new Error(
-    "No readable text found. This may be a scanned PDF."
-  );
-}
+    if (!courseText) {
+      throw new Error(
+        "No readable text found. This may be a scanned PDF."
+      );
+    }
 
-if (courseText.length < 50) {
-  throw new Error("Not enough readable text was found.");
-}
+    if (courseText.length < 50) {
+      throw new Error(
+        "Not enough readable text was found."
+      );
+    }
 
-// SAVE COURSE AUTOMATICALLY
+    // SAVE COURSE AUTOMATICALLY
 
-statusBox.textContent = "Saving your course...";
+    statusBox.textContent = "Saving your course...";
 
-await saveCourse(file.name, courseText);
+    await saveCourse(file.name, courseText);
 
-statusBox.textContent = "✓ Course saved successfully!";
-
-
-    document.getElementById("documents").textContent = "1";
+    await loadCourses();
 
     statusBox.textContent =
-      "✓ PDF ready! " + pdf.numPages + " pages extracted.";
+      "✓ PDF ready and saved! " +
+      pdf.numPages +
+      " pages extracted.";
 
     setButtons(true);
 
@@ -874,8 +1195,13 @@ async function signUp() {
 
       document.getElementById("authBox").style.display = "none";
 
+      document.getElementById("logoutButton").style.display =
+        "inline-block";
+
       message.textContent =
         "Account created successfully!";
+
+      await loadCourses();
 
     } else {
 
@@ -935,7 +1261,12 @@ async function signIn() {
 
     document.getElementById("authBox").style.display = "none";
 
+    document.getElementById("logoutButton").style.display =
+      "inline-block";
+
     message.textContent = "Welcome to StudyAI!";
+
+    await loadCourses();
 
   } catch (error) {
 
@@ -943,6 +1274,40 @@ async function signIn() {
       error.message || "Unable to log in.";
 
   }
+
+}
+
+// LOG OUT
+
+async function signOut() {
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+
+    showError(error.message);
+
+    return;
+
+  }
+
+  courseText = "";
+
+  setButtons(false);
+
+  document.getElementById("authBox").style.display = "block";
+
+  document.getElementById("logoutButton").style.display =
+    "none";
+
+  document.getElementById("filename").textContent =
+    "No document selected";
+
+  document.getElementById("pdf").value = "";
+
+  await loadCourses();
+
+  statusBox.textContent = "You have been logged out.";
 
 }
 
@@ -963,6 +1328,20 @@ async function checkSession() {
     if (data.session) {
 
       document.getElementById("authBox").style.display = "none";
+
+      document.getElementById("logoutButton").style.display =
+        "inline-block";
+
+      await loadCourses();
+
+    } else {
+
+      document.getElementById("authBox").style.display = "block";
+
+      document.getElementById("logoutButton").style.display =
+        "none";
+
+      await loadCourses();
 
     }
 
@@ -1086,7 +1465,7 @@ async function generate(task) {
 
   } finally {
 
-    setButtons(true);
+    setButtons(Boolean(courseText));
 
   }
 
