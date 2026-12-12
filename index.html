@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyAI – Study Smarter</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f5f6ff;font-family:Arial,sans-serif}
+.app{display:flex;min-height:100vh}
+aside{width:245px;background:#10172b;padding:28px 20px;border-right:1px solid #252e45}
+.logo{font-size:25px;font-weight:800;color:#a78bfa;margin-bottom:45px}
+.logo span{color:white}
+nav a{display:block;color:#aeb8d0;text-decoration:none;padding:14px;border-radius:10px;margin:6px 0}
+nav a.active,nav a:hover{background:#29254d;color:white}
+main{flex:1;padding:40px;max-width:1250px;margin:auto;width:100%}
+h1{font-size:32px;margin-bottom:8px}
+.muted{color:#929db7}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.avatar{background:#29254d;padding:12px;border-radius:50%}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0}
+.card{background:#151e33;border:1px solid #29334c;border-radius:16px;padding:22px}
+.number{font-size:28px;font-weight:bold;margin:12px 0}
+.upload{border:2px dashed #6654a8;border-radius:18px;text-align:center;padding:45px 20px;background:#15152c;margin-top:25px}
+button{border:0;border-radius:10px;background:#8b5cf6;color:white;padding:13px 20px;font-weight:bold;cursor:pointer}
+button:hover{background:#7544dc}
+input{display:none}
+#filename{margin:15px;color:#c4b5fd}
+.result{display:none;background:#151e33;border-radius:16px;padding:24px;margin-top:25px}
+.result h3{color:#c4b5fd}
+@media(max-width:750px){
+.app{display:block}aside{width:100%;padding:15px}
+.logo{margin-bottom:10px}nav{display:flex;overflow:auto}
+nav a{white-space:nowrap}main{padding:22px}
+.cards{grid-template-columns:1fr}
+.top{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+<div class="logo">Study<span>AI</span> ✦</div>
+<nav>
+<a href="#" class="active">⌂ Dashboard</a>
+<a href="#upload">▤ My Courses</a>
+<a href="#upload">✦ AI Summaries</a>
+<a href="#upload">▣ Flashcards</a>
+<a href="#upload">◉ Quizzes</a>
+</nav>
+</aside>
+<main>
+<div class="top">
+<div>
+<h1>Welcome to StudyAI 👋</h1>
+<p class="muted">Your personal AI study assistant.</p>
+</div>
+<div class="avatar">🎓</div>
+</div>
+
+<h2>Your learning dashboard</h2>
+<div class="cards">
+<div class="card">
+<div class="muted">My documents</div>
+<div class="number">0</div>
+<div class="muted">Uploaded courses</div>
+</div>
+<div class="card">
+<div class="muted">Flashcards</div>
+<div class="number">0</div>
+<div class="muted">Cards created</div>
+</div>
+<div class="card">
+<div class="muted">Quizzes completed</div>
+<div class="number">0</div>
+<div class="muted">Practice sessions</div>
+</div>
+</div>
+
+<section id="upload">
+<h2>Turn your courses into knowledge</h2>
+<p class="muted">Upload your PDF and start learning smarter.</p>
+<div class="upload">
+<div style="font-size:40px">📄</div>
+<h3>Upload your course</h3>
+<p class="muted">Select a PDF document from your computer.</p>
+<button onclick="document.getElementById('pdf').click()">Choose PDF</button>
+<input id="pdf" type="file" accept=".pdf,application/pdf">
+<div id="filename"></div>
+<button onclick="demo()">Try a demo</button>
+</div>
+</section>
+
+<div class="result" id="result">
+<h2>Your study preview</h2>
+<h3>Example summary</h3>
+<p>Cell biology studies the structure and functions of cells, the basic units of life.</p>
+<h3>Example flashcard</h3>
+<p><b>Question:</b> What is the plasma membrane?</p>
+<p><b>Answer:</b> A selective barrier surrounding the cell.</p>
+<h3>Example quiz</h3>
+<p>Which structure controls cell activities?</p>
+<p>A. Ribosome &nbsp; B. Nucleus &nbsp; C. Membrane</p>
+<p class="muted">This is demonstration content, not AI-generated content.</p>
+</div>
+</main>
+</div>
+<script>
+const pdf=document.getElementById('pdf');
+pdf.addEventListener('change',()=>{
+const file=pdf.files[0];
+if(file){
+document.getElementById('filename').textContent=
+"Selected: "+file.name;
+}
+});
+function demo(){
+document.getElementById('result').style.display='block';
+document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
