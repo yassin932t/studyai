@@ -4,37 +4,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StudyAI – Study Smarter</title>
+<title>StudyAI – Your AI Study Assistant</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1020;color:#f5f6ff;font-family:Arial,sans-serif}
 .app{display:flex;min-height:100vh}
-aside{width:245px;background:#10172b;padding:28px 20px;border-right:1px solid #252e45}
-.logo{font-size:25px;font-weight:800;color:#a78bfa;margin-bottom:45px}
+aside{width:235px;background:#10172b;padding:25px 18px;border-right:1px solid #29334c}
+.logo{font-size:26px;font-weight:800;color:#a78bfa;margin-bottom:40px}
 .logo span{color:white}
 nav a{display:block;color:#aeb8d0;text-decoration:none;padding:14px;border-radius:10px;margin:6px 0}
 nav a.active,nav a:hover{background:#29254d;color:white}
-main{flex:1;padding:40px;max-width:1250px;margin:auto;width:100%}
-h1{font-size:32px;margin-bottom:8px}
+main{flex:1;padding:35px;max-width:1250px;margin:auto;width:100%}
+h1{font-size:30px}
+h2{font-size:21px}
 .muted{color:#929db7}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
-.avatar{background:#29254d;padding:12px;border-radius:50%}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0}
-.card{background:#151e33;border:1px solid #29334c;border-radius:16px;padding:22px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.avatar{background:#29254d;padding:13px;border-radius:50%}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:25px 0}
+.card{background:#151e33;border:1px solid #29334c;border-radius:15px;padding:20px}
 .number{font-size:28px;font-weight:bold;margin:12px 0}
-.upload{border:2px dashed #6654a8;border-radius:18px;text-align:center;padding:45px 20px;background:#15152c;margin-top:25px}
-button{border:0;border-radius:10px;background:#8b5cf6;color:white;padding:13px 20px;font-weight:bold;cursor:pointer}
+.upload{border:2px dashed #6654a8;border-radius:18px;text-align:center;padding:35px 20px;background:#15152c;margin-top:20px}
+button{border:0;border-radius:9px;background:#8b5cf6;color:white;padding:12px 17px;font-weight:bold;cursor:pointer;margin:5px}
 button:hover{background:#7544dc}
+button:disabled{opacity:.5;cursor:not-allowed}
 input{display:none}
-#filename{margin:15px;color:#c4b5fd}
-.result{display:none;background:#151e33;border-radius:16px;padding:24px;margin-top:25px}
-.result h3{color:#c4b5fd}
+#filename{margin:15px;color:#c4b5fd;overflow-wrap:anywhere}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.result{display:none;background:#151e33;border:1px solid #29334c;border-radius:16px;padding:25px;margin-top:25px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.result h2{color:#c4b5fd}
+#status{margin-top:15px;color:#c4b5fd;min-height:22px}
+#error{color:#fb7185}
 @media(max-width:750px){
-.app{display:block}aside{width:100%;padding:15px}
-.logo{margin-bottom:10px}nav{display:flex;overflow:auto}
-nav a{white-space:nowrap}main{padding:22px}
+.app{display:block}
+aside{width:100%;padding:15px}
+.logo{margin-bottom:10px}
+nav{display:flex;overflow:auto}
+nav a{white-space:nowrap}
+main{padding:20px}
 .cards{grid-template-columns:1fr}
-.top{align-items:flex-start}
 }
 </style>
 </head>
@@ -45,11 +53,12 @@ nav a{white-space:nowrap}main{padding:22px}
 <nav>
 <a href="#" class="active">⌂ Dashboard</a>
 <a href="#upload">▤ My Courses</a>
-<a href="#upload">✦ AI Summaries</a>
-<a href="#upload">▣ Flashcards</a>
-<a href="#upload">◉ Quizzes</a>
+<a href="#results">✦ AI Summaries</a>
+<a href="#results">▣ Flashcards</a>
+<a href="#results">◉ Quizzes</a>
 </nav>
 </aside>
+
 <main>
 <div class="top">
 <div>
@@ -62,62 +71,197 @@ nav a{white-space:nowrap}main{padding:22px}
 <h2>Your learning dashboard</h2>
 <div class="cards">
 <div class="card">
-<div class="muted">My documents</div>
-<div class="number">0</div>
+<div class="muted">Documents</div>
+<div class="number" id="documents">0</div>
 <div class="muted">Uploaded courses</div>
 </div>
 <div class="card">
-<div class="muted">Flashcards</div>
-<div class="number">0</div>
-<div class="muted">Cards created</div>
+<div class="muted">AI generations</div>
+<div class="number" id="generations">0</div>
+<div class="muted">Study tools used</div>
 </div>
 <div class="card">
-<div class="muted">Quizzes completed</div>
-<div class="number">0</div>
-<div class="muted">Practice sessions</div>
+<div class="muted">Study tools</div>
+<div class="number">3</div>
+<div class="muted">Available AI tools</div>
 </div>
 </div>
 
 <section id="upload">
 <h2>Turn your courses into knowledge</h2>
-<p class="muted">Upload your PDF and start learning smarter.</p>
+<p class="muted">Upload a PDF and let AI help you study.</p>
+
 <div class="upload">
 <div style="font-size:40px">📄</div>
 <h3>Upload your course</h3>
-<p class="muted">Select a PDF document from your computer.</p>
+<p class="muted">PDF files only (maximum 10 MB).</p>
 <button onclick="document.getElementById('pdf').click()">Choose PDF</button>
 <input id="pdf" type="file" accept=".pdf,application/pdf">
-<div id="filename"></div>
-<button onclick="demo()">Try a demo</button>
+<div id="filename">No document selected</div>
+<div class="tools">
+<button id="summary" onclick="generate('summary')" disabled>✦ AI Summary</button>
+<button id="flashcards" onclick="generate('flashcards')" disabled>▣ Flashcards</button>
+<button id="quiz" onclick="generate('quiz')" disabled>◉ Generate Quiz</button>
+</div>
+<div id="status"></div>
+<div id="error"></div>
 </div>
 </section>
 
-<div class="result" id="result">
-<h2>Your study preview</h2>
-<h3>Example summary</h3>
-<p>Cell biology studies the structure and functions of cells, the basic units of life.</p>
-<h3>Example flashcard</h3>
-<p><b>Question:</b> What is the plasma membrane?</p>
-<p><b>Answer:</b> A selective barrier surrounding the cell.</p>
-<h3>Example quiz</h3>
-<p>Which structure controls cell activities?</p>
-<p>A. Ribosome &nbsp; B. Nucleus &nbsp; C. Membrane</p>
-<p class="muted">This is demonstration content, not AI-generated content.</p>
-</div>
+<section id="results" class="result">
+<h2 id="resultTitle">Your study results</h2>
+<div id="resultContent"></div>
+</section>
 </main>
 </div>
+
 <script>
-const pdf=document.getElementById('pdf');
-pdf.addEventListener('change',()=>{
-const file=pdf.files[0];
-if(file){
-document.getElementById('filename').textContent=
-"Selected: "+file.name;
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+let courseText = "";
+let generationCount = 0;
+
+const fileInput = document.getElementById("pdf");
+const statusBox = document.getElementById("status");
+const errorBox = document.getElementById("error");
+
+fileInput.addEventListener("change", async () => {
+const file = fileInput.files[0];
+if (!file) return;
+
+resetMessages();
+
+if (file.type !== "application/pdf" &&
+    !file.name.toLowerCase().endsWith(".pdf")) {
+showError("Please select a PDF file.");
+return;
+}
+
+if (file.size > 10 * 1024 * 1024) {
+showError("The PDF must be smaller than 10 MB.");
+return;
+}
+
+document.getElementById("filename").textContent = file.name;
+statusBox.textContent = "Reading your PDF...";
+setButtons(false);
+
+try {
+const buffer = await file.arrayBuffer();
+const pdf = await pdfjsLib.getDocument({
+data: new Uint8Array(buffer)
+}).promise;
+
+let extracted = "";
+
+for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+const page = await pdf.getPage(pageNum);
+const content = await page.getTextContent();
+const pageText = content.items
+.map(item => item.str || "")
+.join(" ");
+extracted += pageText + "\n";
+}
+
+courseText = extracted.trim();
+
+if (!courseText) {
+throw new Error("No readable text found. This may be a scanned PDF.");
+}
+
+if (courseText.length < 50) {
+throw new Error("Not enough readable text was found.");
+}
+
+document.getElementById("documents").textContent = "1";
+statusBox.textContent =
+"✓ PDF ready! " + pdf.numPages + " pages extracted.";
+setButtons(true);
+
+} catch (error) {
+courseText = "";
+setButtons(false);
+showError(error.message || "Unable to read this PDF.");
 }
 });
-function demo(){
-document.getElementById('result').style.display='block';
-document.getElementById('result').scrollIntoView({behavior:'smooth'});
+
+function setButtons(enabled) {
+["summary","flashcards","quiz"].forEach(id => {
+document.getElementById(id).disabled = !enabled;
+});
+}
+
+function resetMessages() {
+statusBox.textContent = "";
+errorBox.textContent = "";
+}
+
+function showError(message) {
+errorBox.textContent = message;
+statusBox.textContent = "";
+}
+
+async function generate(task) {
+if (!courseText) return;
+
+resetMessages();
+setButtons(false);
+
+const labels = {
+summary: "Generating your AI summary...",
+flashcards: "Creating your flashcards...",
+quiz: "Preparing your quiz..."
+};
+
+statusBox.textContent = labels[task];
+
+try {
+const response = await fetch("/api/generate", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+text: courseText,
+task: task
+})
+});
+
+const data = await response.json();
+
+if (!response.ok) {
+throw new Error(data.error || "AI generation failed.");
+}
+
+const titles = {
+summary: "✦ Your AI Summary",
+flashcards: "▣ Your Flashcards",
+quiz: "◉ Your AI Quiz"
+};
+
+document.getElementById("resultTitle").textContent =
+titles[task];
+
+document.getElementById("resultContent").textContent =
+data.result;
+
+document.getElementById("results").style.display = "block";
+document.getElementById("results").scrollIntoView({
+behavior: "smooth"
+});
+
+generationCount++;
+document.getElementById("generations").textContent =
+generationCount;
+
+statusBox.textContent = "✓ Generation completed!";
+
+} catch (error) {
+showError(error.message || "Something went wrong.");
+} finally {
+setButtons(true);
+}
 }
 </script>
 </body>
